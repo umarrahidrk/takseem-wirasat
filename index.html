@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علمِ وراثت — فقہ حنفی کے مطابق تقسیمِ ترکہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECDD;
+    --paper-dark:#E8DDC3;
+    --panel:#FBF7EE;
+    --ink:#20362D;
+    --ink-soft:#4B5F53;
+    --gold:#A6791F;
+    --gold-soft:#C9A227;
+    --maroon:#7A2331;
+    --maroon-soft:#9C3A46;
+    --line:#C9B896;
+    --dark:#16231D;
+    --shadow: 0 8px 24px rgba(22,35,29,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #FBF6E8 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Noto Nastaliq Urdu','Inter',serif;
+    line-height:2;
+  }
+  .latin{ font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:isolate; }
+  ::selection{ background:var(--gold-soft); color:var(--dark); }
+
+  /* ---------- Header ---------- */
+  header.hero{
+    position:relative;
+    background:
+      linear-gradient(180deg, var(--dark) 0%, #1C2B23 100%);
+    color:var(--paper);
+    padding:64px 24px 84px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:6px solid var(--gold);
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(201,162,39,0.05) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(201,162,39,0.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .mizan-icon{ width:76px; height:76px; margin:0 auto 18px; display:block; opacity:0.95; }
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    letter-spacing:.22em;
+    font-size:12px;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  header.hero h1{
+    font-size:clamp(34px,6vw,58px);
+    margin:0 0 14px;
+    font-weight:700;
+    color:#F6EFDD;
+  }
+  header.hero p.sub{
+    max-width:640px;
+    margin:0 auto;
+    font-size:19px;
+    color:#CBD8CE;
+    line-height:2.1;
+  }
+
+  /* ---------- Layout ---------- */
+  main{ max-width:920px; margin:0 auto; padding:0 20px; }
+  section{ margin:56px 0; }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    padding:36px clamp(20px,4vw,48px);
+    position:relative;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:10px; left:10px; right:10px; bottom:10px;
+    border:1px solid rgba(166,121,31,0.28);
+    border-radius:2px;
+    pointer-events:none;
+  }
+  h2.section-title{
+    font-size:28px;
+    color:var(--maroon);
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .section-title .tag{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  hr.rule{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:34px 0;
+    position:relative;
+  }
+  hr.rule::after{
+    content:"❧";
+    position:absolute; top:-13px; left:50%; transform:translateX(50%);
+    background:var(--paper);
+    padding:0 12px;
+    color:var(--gold);
+    font-size:18px;
+  }
+
+  p{ margin:0 0 16px; color:var(--ink); font-size:17px; }
+  ul.faraid-list{ margin:0 0 18px; padding-inline-start:26px; }
+  ul.faraid-list li{ margin-bottom:10px; font-size:17px; }
+  ul.faraid-list b{ color:var(--maroon); }
+
+  .principle{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    margin-bottom:22px;
+    padding-bottom:22px;
+    border-bottom:1px dashed var(--line);
+  }
+  .principle:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .principle .label{
+    flex:0 0 auto;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    color:var(--paper);
+    background:var(--maroon);
+    border-radius:50%;
+    width:40px;height:40px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+  }
+  .principle .body h3{ margin:0 0 6px; font-size:19px; color:var(--ink); }
+  .principle .body p{ margin:0; font-size:16px; color:var(--ink-soft); }
+
+  .frac-table{ width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:16px; }
+  .frac-table th, .frac-table td{ border:1px solid var(--line); padding:10px 12px; text-align:center; }
+  .frac-table th{ background:var(--paper-dark); color:var(--maroon); font-weight:700; }
+  .frac-table td.frac{ font-family:'Inter',sans-serif; font-weight:600; color:var(--gold); }
+
+  .disclaimer{
+    background:#F6EEDA;
+    border-inline-start:4px solid var(--gold);
+    padding:16px 18px;
+    font-size:15px;
+    color:var(--ink-soft);
+    border-radius:2px;
+  }
+
+  /* ---------- Form ---------- */
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px 26px; }
+  @media (max-width:640px){ .form-grid{ grid-template-columns:1fr; } }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{ font-size:15px; font-weight:600; color:var(--ink); }
+  .field .hint{ font-family:'Inter',sans-serif; font-size:12px; color:var(--ink-soft); }
+  input[type="number"], select{
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    padding:11px 12px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    background:#fff;
+    color:var(--ink);
+    direction:ltr;
+    text-align:left;
+  }
+  input[type="number"]:focus, select:focus, .radio-row input:focus-visible + span, .num-btn:focus-visible{
+    outline:2px solid var(--maroon-soft);
+    outline-offset:2px;
+  }
+  .radio-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .radio-row label{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--line);
+    padding:9px 14px;
+    border-radius:20px;
+    font-size:15px;
+    cursor:pointer;
+    background:#fff;
+    transition:background .15s, border-color .15s;
+  }
+  .radio-row input{ accent-color:var(--maroon); }
+  .radio-row label:has(input:checked){
+    background:var(--maroon);
+    border-color:var(--maroon);
+    color:#fff;
+  }
+  .stepper{ display:flex; align-items:center; gap:0; border:1px solid var(--line); border-radius:3px; overflow:hidden; width:fit-content; }
+  .stepper button{
+    font-family:'Inter',sans-serif; font-size:18px; font-weight:600;
+    width:38px; height:40px; border:none; background:var(--paper-dark); color:var(--maroon); cursor:pointer;
+  }
+  .stepper button:hover{ background:var(--gold-soft); color:#fff; }
+  .stepper input{ width:56px; text-align:center; border:none; border-inline:1px solid var(--line); height:40px; font-size:16px; }
+
+  #wifeCountWrap{ display:none; }
+
+  .calc-btn{
+    font-family:'Noto Nastaliq Urdu',serif;
+    font-size:20px;
+    font-weight:700;
+    background:var(--maroon);
+    color:#fff;
+    border:none;
+    padding:14px 40px;
+    border-radius:3px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:transform .12s, background .15s;
+    display:block;
+    margin:30px auto 4px;
+  }
+  .calc-btn:hover{ background:var(--maroon-soft); transform:translateY(-1px); }
+  .calc-btn:active{ transform:translateY(0); }
+  .form-error{ color:var(--maroon); font-size:14px; text-align:center; margin-top:10px; display:none; font-family:'Inter',sans-serif; }
+
+  /* ---------- Results ---------- */
+  #results{ display:none; }
+  .estate-total{
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .estate-total .amt{
+    font-family:'Inter',sans-serif;
+    font-size:34px;
+    font-weight:700;
+    color:var(--maroon);
+    direction:ltr;
+    display:block;
+  }
+  .estate-total .lbl{ font-size:15px; color:var(--ink-soft); }
+
+  .ledger-bar{
+    display:flex; width:100%; height:46px;
+    border-radius:4px; overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom:18px;
+  }
+  .ledger-seg{
+    height:100%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    color:#fff;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    transition:width 1s cubic-bezier(.22,.9,.3,1);
+    position:relative;
+  }
+  .ledger-legend{
+    display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:center;
+    margin-bottom:30px; font-family:'Inter',sans-serif; font-size:13px; color:var(--ink-soft);
+  }
+  .ledger-legend .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; margin-inline-end:6px; vertical-align:middle; }
+
+  table.result-table{ width:100%; border-collapse:collapse; font-size:16px; margin-bottom:8px; }
+  table.result-table th, table.result-table td{ border:1px solid var(--line); padding:12px 10px; text-align:center; }
+  table.result-table th{ background:var(--dark); color:var(--paper); font-weight:600; font-size:14px; font-family:'Inter',sans-serif; }
+  table.result-table td.heir-label{ text-align:right; font-weight:600; color:var(--ink); }
+  table.result-table td.frac{ font-family:'Inter',sans-serif; color:var(--gold); font-weight:700; }
+  table.result-table td.amount{ font-family:'Inter',sans-serif; direction:ltr; font-weight:700; color:var(--maroon); }
+  table.result-table tr:nth-child(even){ background:rgba(201,184,150,0.12); }
+
+  .notes-box{ margin-top:26px; }
+  .notes-box h4{ color:var(--maroon); font-size:17px; margin-bottom:10px; }
+  .notes-box ul{ padding-inline-start:24px; margin:0; }
+  .notes-box li{ margin-bottom:10px; font-size:15px; color:var(--ink-soft); }
+  .excluded-box{
+    margin-top:18px;
+    background:#F1E4E4;
+    border-inline-start:4px solid var(--maroon);
+    padding:14px 18px;
+    border-radius:2px;
+    font-size:15px;
+    color:var(--ink);
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 20px 60px;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="mizan-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="50" y1="12" x2="50" y2="78" stroke="#C9A227" stroke-width="3"/>
+    <line x1="18" y1="30" x2="82" y2="30" stroke="#C9A227" stroke-width="3"/>
+    <circle cx="50" cy="12" r="4" fill="#C9A227"/>
+    <path d="M18 30 L10 52 A14 14 0 0 0 26 52 Z" stroke="#C9A227" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <path d="M82 30 L74 52 A14 14 0 0 0 90 52 Z" stroke="#C9A227" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <line x1="50" y1="78" x2="34" y2="90" stroke="#C9A227" stroke-width="3"/>
+    <line x1="50" y1="78" x2="66" y2="90" stroke="#C9A227" stroke-width="3"/>
+  </svg>
+  <div class="eyebrow">علمِ الفرائض &middot; فقہ حنفی</div>
+  <h1>علمِ وراثت</h1>
+  <p class="sub">قرآن و سنت کی روشنی میں، فقہ حنفی کے مطابق ترکہ کی منصفانہ تقسیم کے اصول — اور اپنے گھرانے کے مطابق حصص خود معلوم کریں۔</p>
+</header>
+
+<main>
+
+  <!-- ================= EXPLANATION ================= -->
+  <section id="tafseel">
+    <div class="card">
+      <span class="section-title tag">پہلا باب</span>
+      <h2 class="section-title">وراثت کے بنیادی اصول</h2>
+      <p>اسلام میں تقسیمِ وراثت کوئی رسم یا رواج نہیں بلکہ اللہ تعالیٰ کا مقرر کردہ نظام ہے۔ سورۃ النساء میں وارثوں کے حصص خود اللہ تعالیٰ نے متعین فرما دیے، اور فقہائے احناف نے انہی نصوص کی بنیاد پر علمِ فرائض کے تفصیلی ضوابط مرتب کیے۔ ذیل میں اس علم کے بنیادی ارکان بیان کیے جا رہے ہیں۔</p>
+
+      <div class="principle">
+        <span class="label">۱</span>
+        <div class="body">
+          <h3>اصحابِ فروض (مقررہ حصے دار)</h3>
+          <p>وہ ورثاء جن کا حصہ قرآنِ کریم نے خود متعین کر دیا ہے، جیسے شوہر، بیوی، والد، والدہ، بیٹی، حقیقی بہن وغیرہ۔ ان کا حصہ ہر حال میں ثابت رہتا ہے، سوائے اس کے کہ کوئی اور وارث اسے حجب (روک) دے۔</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="label">۲</span>
+        <div class="body">
+          <h3>عصبہ (باقی مال کے حق دار)</h3>
+          <p>مقررہ حصص کی تقسیم کے بعد جو کچھ ترکہ باقی بچے وہ عصبہ کو ملتا ہے۔ بیٹا خود عصبہ ہے، اور بیٹی اپنے بھائی کے ساتھ ہو تو وہ بھی عصبہ بن جاتی ہے (عصبہ بالغیر)۔ اسی طرح باپ اگر بیٹا موجود نہ ہو تو خود عصبہ بن کر بقیہ مال لیتا ہے۔ حنفی فقہ کی ایک خاص بات یہ ہے کہ بہن، بیٹی کی موجودگی میں عصبہ مع الغیر بن کر باقی ترکہ کی حق دار بن جاتی ہے۔</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="label">۳</span>
+        <div class="body">
+          <h3>حجب (محرومی کے اسباب)</h3>
+          <p>بعض وارث کسی زیادہ قریبی رشتہ دار کی موجودگی میں حصے سے محروم ہو جاتے ہیں۔ مثلاً بیٹے کی موجودگی میں حقیقی بھائی بہن وارث نہیں بنتے، اور والد کی موجودگی میں بھی حقیقی بھائی بہن محروم ہو جاتے ہیں۔ یہ کیلکولیٹر ان بنیادی حجب کے اصولوں کا خیال رکھتا ہے۔</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="label">۴</span>
+        <div class="body">
+          <h3>عَول اور رَدّ</h3>
+          <p>کبھی مقررہ حصص کا مجموعہ پورے ترکہ سے بڑھ جاتا ہے — ایسی صورت میں اصولِ "عَول" کے تحت سب کے حصص تناسب سے کم کر دیے جاتے ہیں۔ اور کبھی مقررہ حصص کے بعد کچھ مال بچ جاتا ہے مگر کوئی عصبہ موجود نہ ہو — ایسی صورت میں اصولِ "رَدّ" کے تحت بچا ہوا مال (شوہر/بیوی کے سوا) دیگر مقررہ ورثاء میں دوبارہ تناسب سے تقسیم کر دیا جاتا ہے۔</p>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <p><b>مقررہ حصص کی جھلک (فقہ حنفی کے مطابق):</b></p>
+      <table class="frac-table">
+        <tr><th>وارث</th><th>حصہ</th><th>شرط</th></tr>
+        <tr><td>شوہر</td><td class="frac">½ یا ¼</td><td>اولاد نہ ہو تو ½، اولاد ہو تو ¼</td></tr>
+        <tr><td>بیوی</td><td class="frac">¼ یا ⅛</td><td>اولاد نہ ہو تو ¼، اولاد ہو تو ⅛ (سب بیویوں میں مشترک)</td></tr>
+        <tr><td>والدہ</td><td class="frac">⅓ یا ⅙</td><td>اولاد یا دو سے زائد بھائی بہن ہوں تو ⅙، ورنہ ⅓</td></tr>
+        <tr><td>ایک بیٹی</td><td class="frac">½</td><td>بھائی نہ ہو</td></tr>
+        <tr><td>دو یا زائد بیٹیاں</td><td class="frac">⅔</td><td>بھائی نہ ہو (سب میں مساوی تقسیم)</td></tr>
+        <tr><td>ایک حقیقی بہن</td><td class="frac">½</td><td>بھائی، باپ اور اولاد نہ ہو</td></tr>
+        <tr><td>دو یا زائد حقیقی بہنیں</td><td class="frac">⅔</td><td>بھائی، باپ اور اولاد نہ ہو</td></tr>
+      </table>
+
+      <div class="disclaimer">
+        <b>یاد رہے:</b> یہ صفحہ عام اور کثرت سے پیش آنے والی صورتوں (شوہر/بیوی، والدین، بیٹے بیٹیاں، حقیقی بھائی بہن) کا احاطہ کرتا ہے۔ دادا، دادی، نانی، سوتیلے (علاتی/اخیافی) بھائی بہن، مفقود الخبر وارث، یا حمل میں موجود وارث جیسے پیچیدہ مسائل میں براہِ راست کسی مستند مفتی یا دار الافتاء سے رجوع کریں۔
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator">
+    <div class="card">
+      <span class="section-title tag">دوسرا باب</span>
+      <h2 class="section-title">اپنی وراثت کا حساب لگائیں</h2>
+      <p>سب سے پہلے کل ترکہ کی مالیت درج کریں، پھر بتائیں کہ کون کون سے ورثاء حیات ہیں — کیلکولیٹر خود بخود ہر وارث کا شرعی حصہ اور رقم بتا دے گا۔</p>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label for="estate">کل ترکہ کی مالیت (روپے میں)</label>
+          <input type="number" id="estate" class="latin" min="0" step="1" placeholder="مثال: 5000000">
+        </div>
+
+        <div class="field full">
+          <label>زوج / زوجہ حیات ہیں؟</label>
+          <div class="radio-row" id="spouseRow">
+            <label><input type="radio" name="spouse" value="none" checked><span>کوئی نہیں</span></label>
+            <label><input type="radio" name="spouse" value="husband"><span>شوہر حیات ہے</span></label>
+            <label><input type="radio" name="spouse" value="wife"><span>بیوی/بیویاں حیات ہیں</span></label>
+          </div>
+        </div>
+
+        <div class="field" id="wifeCountWrap">
+          <label for="wifeCount">بیویوں کی تعداد</label>
+          <div class="stepper">
+            <button type="button" data-target="wifeCount" data-dir="1">+</button>
+            <input type="number" id="wifeCount" class="latin" value="1" min="1" max="4" readonly>
+            <button type="button" data-target="wifeCount" data-dir="-1">−</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>والد حیات ہیں؟</label>
+          <div class="radio-row" id="fatherRow">
+            <label><input type="radio" name="father" value="no" checked><span>نہیں</span></label>
+            <label><input type="radio" name="father" value="yes"><span>ہاں</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>والدہ حیات ہیں؟</label>
+          <div class="radio-row" id="motherRow">
+            <label><input type="radio" name="mother" value="no" checked><span>نہیں</span></label>
+            <label><input type="radio" name="mother" value="yes"><span>ہاں</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sons">بیٹوں کی تعداد</label>
+          <div class="stepper">
+            <button type="button" data-target="sons" data-dir="1">+</button>
+            <input type="number" id="sons" class="latin" value="0" min="0" max="20" readonly>
+            <button type="button" data-target="sons" data-dir="-1">−</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="daughters">بیٹیوں کی تعداد</label>
+          <div class="stepper">
+            <button type="button" data-target="daughters" data-dir="1">+</button>
+            <input type="number" id="daughters" class="latin" value="0" min="0" max="20" readonly>
+            <button type="button" data-target="daughters" data-dir="-1">−</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="brothers">حقیقی بھائیوں کی تعداد</label>
+          <div class="stepper">
+            <button type="button" data-target="brothers" data-dir="1">+</button>
+            <input type="number" id="brothers" class="latin" value="0" min="0" max="20" readonly>
+            <button type="button" data-target="brothers" data-dir="-1">−</button>
+          </div>
+          <span class="hint">صرف حقیقی (سگے) بھائی — جن کے ماں باپ دونوں ایک ہوں</span>
+        </div>
+
+        <div class="field">
+          <label for="sisters">حقیقی بہنوں کی تعداد</label>
+          <div class="stepper">
+            <button type="button" data-target="sisters" data-dir="1">+</button>
+            <input type="number" id="sisters" class="latin" value="0" min="0" max="20" readonly>
+            <button type="button" data-target="sisters" data-dir="-1">−</button>
+          </div>
+          <span class="hint">صرف حقیقی (سگی) بہنیں — جن کے ماں باپ دونوں ایک ہوں</span>
+        </div>
+      </div>
+
+      <button class="calc-btn" id="calcBtn">حصے معلوم کریں</button>
+      <div class="form-error" id="formError"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="results">
+    <div class="card">
+      <span class="section-title tag">تیسرا باب</span>
+      <h2 class="section-title">تقسیمِ ترکہ کا نتیجہ</h2>
+
+      <div class="estate-total">
+        <span class="lbl">کل ترکہ</span>
+        <span class="amt latin" id="estateAmtDisplay">Rs 0</span>
+      </div>
+
+      <div class="ledger-bar" id="ledgerBar"></div>
+      <div class="ledger-legend" id="ledgerLegend"></div>
+
+      <table class="result-table" id="resultTable">
+        <thead>
+          <tr><th>وارث</th><th>تعداد</th><th>فی کس حصہ</th><th>فی کس رقم</th><th>مجموعی رقم</th></tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+
+      <div class="excluded-box" id="excludedBox" style="display:none;">
+        <b>محروم ورثاء:</b>
+        <ul id="excludedList" style="margin:8px 0 0; padding-inline-start:22px;"></ul>
+      </div>
+
+      <div class="notes-box" id="notesBox" style="display:none;">
+        <h4>وضاحتی نوٹس</h4>
+        <ul id="notesList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT / DARUL IFTA ================= -->
+  <section id="rabta">
+    <div class="card">
+      <span class="section-title tag">چوتھا باب</span>
+      <h2 class="section-title">رابطہ اور مستند دار الافتاء</h2>
+      <p>پیچیدہ یا غیر معمولی مسائل میں حتمی فتویٰ کے لیے درج ذیل مستند دار الافتاء سے براہِ راست رجوع کریں۔</p>
+
+      <table class="frac-table">
+        <tr><th>ادارہ</th><th>رابطہ نمبر</th></tr>
+        <tr><td>جامعہ علومِ اسلامیہ، بنوری ٹاؤن، کراچی</td><td class="latin" style="direction:ltr;">+92 21 34913570 / +92 21 34123366</td></tr>
+        <tr><td>جامعہ اشرفیہ، لاہور</td><td class="latin" style="direction:ltr;">042 37429591</td></tr>
+      </table>
+
+      <p style="text-align:center; margin-top:26px; color:var(--ink-soft); font-size:15px;">
+        تیار کردہ: <b style="color:var(--maroon);">عمر راہی</b><br>
+        رابطہ ای میل: <span class="latin" style="direction:ltr; display:inline-block;">umarrahidrk@gmail.com</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  یہ کیلکولیٹر معلوماتی و تعلیمی مقصد کے لیے ہے۔ حتمی اور قانونی تقسیمِ ورثہ کے لیے کسی مستند عالمِ دین یا دار الافتاء سے تصدیق ضرور کروائیں۔
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Fraction helper ---------- */
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+  class Frac{
+    constructor(n,d=1){
+      if(d<0){ n=-n; d=-d; }
+      const g = gcd(n,d) || 1;
+      this.n = g? n/g : n;
+      this.d = g? d/g : d;
+      if(this.d===0){ this.d=1; }
+    }
+    add(o){ return new Frac(this.n*o.d + o.n*this.d, this.d*o.d); }
+    sub(o){ return new Frac(this.n*o.d - o.n*this.d, this.d*o.d); }
+    mul(o){ return new Frac(this.n*o.n, this.d*o.d); }
+    div(o){ return new Frac(this.n*o.d, this.d*o.n); }
+    toNumber(){ return this.n/this.d; }
+    cmp(o){ return this.n*o.d - o.n*this.d; }
+    toString(){ return this.d===1 ? String(this.n) : (this.n+"/"+this.d); }
+  }
+  const ZERO = new Frac(0,1);
+  const ONE = new Frac(1,1);
+
+  function sumFrac(list){
+    return list.reduce((s,h)=> s.add(h.fracEach.mul(new Frac(h.count,1))), ZERO);
+  }
+
+  /* ---------- Radd ---------- */
+  function applyRadd(heirs, spouseObj, leftover, notes){
+    const eligible = heirs.filter(h => h !== spouseObj);
+    if (eligible.length === 0) {
+      if (spouseObj) {
+        spouseObj.fracEach = spouseObj.fracEach.add(leftover.div(new Frac(spouseObj.count,1)));
+        notes.push("چونکہ زوج/زوجہ کے سوا کوئی اور مقررہ وارث موجود نہیں، اس لیے بقیہ ترکہ بھی انہی کو لوٹا دیا گیا۔");
+      }
+      return;
+    }
+    const base = sumFrac(eligible);
+    if (base.toNumber() === 0) return;
+    for (const h of eligible) {
+      const totalShare = h.fracEach.mul(new Frac(h.count,1));
+      const portion = leftover.mul(totalShare).div(base);
+      h.fracEach = h.fracEach.add(portion.div(new Frac(h.count,1)));
+    }
+    notes.push("کوئی عصبہ وارث موجود نہ ہونے کی وجہ سے بقیہ ترکہ اصولِ \"رَدّ\" کے تحت مقررہ ورثاء (زوج/زوجہ کے سوا) میں ان کے حصص کے تناسب سے دوبارہ تقسیم کر دیا گیا۔");
+  }
+
+  /* ---------- Awl check ---------- */
+  function checkAwl(heirs, notes){
+    const sum = sumFrac(heirs);
+    if (sum.cmp(ONE) > 0) {
+      const factor = ONE.div(sum);
+      for (const h of heirs) h.fracEach = h.fracEach.mul(factor);
+      notes.push('مقررہ ورثاء کے حصص کا مجموعہ کل ترکہ سے بڑھ رہا تھا، اس لیے اصولِ "عَول" کے مطابق سب کے حصص کو یکساں تناسب سے کم کر دیا گیا۔');
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- Main calculation ---------- */
+  function calculate(inp){
+    const { spouseType, wifeCount, father, mother, sons, daughters, brothers, sisters } = inp;
+    const hasSons = sons > 0;
+    const hasDaughters = daughters > 0;
+    const hasDescendant = hasSons || hasDaughters;
+    const totalSiblings = brothers + sisters;
+    const siblingsBlocked = father || hasSons;
+    const notes = [];
+    const excluded = [];
+
+    if (siblingsBlocked && totalSiblings > 0) {
+      excluded.push({
+        label: 'حقیقی بھائی/بہنیں',
+        reason: father ? 'والد کی موجودگی میں بھائی بہن وارث نہیں بنتے۔' : 'بیٹے کی موجودگی میں بھائی بہن وارث نہیں بنتے۔'
+      });
+    }
+    const effBrothers = siblingsBlocked ? 0 : brothers;
+    const effSisters = siblingsBlocked ? 0 : sisters;
+
+    // Spouse
+    let spouse = null;
+    if (spouseType === 'husband') {
+      const frac = hasDescendant ? new Frac(1,4) : new Frac(1,2);
+      spouse = { key:'husband', label:'شوہر', count:1, fracEach:frac, note:'مقررہ حصہ' };
+    } else if (spouseType === 'wife') {
+      const totalF = hasDescendant ? new Frac(1,8) : new Frac(1,4);
+      const each = totalF.div(new Frac(wifeCount,1));
+      spouse = { key:'wife', label: wifeCount>1 ? 'بیویاں (فی بیوی)' : 'بیوی', count:wifeCount, fracEach: each, note:'مقررہ حصہ (بیویوں میں مساوی تقسیم)' };
+    }
+
+    const umariyya = father && mother && spouse && !hasDescendant && totalSiblings===0;
+
+    let motherFrac = null;
+    if (mother) {
+      if (umariyya) {
+        const remAfterSpouse = ONE.sub(spouse.fracEach.mul(new Frac(spouse.count,1)));
+        motherFrac = remAfterSpouse.mul(new Frac(1,3));
+        notes.push('چونکہ صرف زوج/زوجہ اور والدین ہی ورثاء میں سے ہیں (کوئی اولاد یا بھائی بہن نہیں)، اس لیے "مسئلہ عمریتین" کے تحت والدہ کو زوج/زوجہ کا حصہ نکالنے کے بعد بقیہ مال کا ایک تہائی دیا گیا ہے۔');
+      } else {
+        motherFrac = (hasDescendant || totalSiblings>=2) ? new Frac(1,6) : new Frac(1,3);
+      }
+    }
+
+    let heirs = [];
+    if (spouse) heirs.push(spouse);
+    if (mother) heirs.push({ key:'mother', label:'والدہ', count:1, fracEach: motherFrac, note: umariyya ? 'مسئلہ عمریتین کے تحت' : 'مقررہ حصہ' });
+
+    if (hasSons) {
+      if (father) heirs.push({ key:'father', label:'والد', count:1, fracEach: new Frac(1,6), note:'مقررہ حصہ (بیٹے کی موجودگی میں صرف ⅙)' });
+      const awl = checkAwl(heirs, notes);
+      let leftover = awl ? ZERO : ONE.sub(sumFrac(heirs));
+      if (!awl) {
+        const parts = sons*2 + daughters*1;
+        if (parts>0 && leftover.toNumber()>0){
+          const sonEach = leftover.mul(new Frac(2,parts));
+          const daughterEach = leftover.mul(new Frac(1,parts));
+          heirs.push({key:'sons', label: sons>1?'بیٹے (فی بیٹا)':'بیٹا', count:sons, fracEach: sonEach, note:'عصبہ — بقیہ ترکہ میں سے بیٹی کے مقابلے میں دوگنا حصہ'});
+          if (daughters>0) heirs.push({key:'daughters', label:'بیٹیاں (فی بیٹی)', count:daughters, fracEach: daughterEach, note:'عصبہ بالغیر — بیٹوں کے ساتھ مل کر، بھائی کا نصف'});
+        }
+      }
+    } else if (hasDaughters) {
+      const collective = daughters===1 ? new Frac(1,2) : new Frac(2,3);
+      const each = collective.div(new Frac(daughters,1));
+      heirs.push({key:'daughters', label: daughters>1?'بیٹیاں (فی بیٹی)':'بیٹی', count:daughters, fracEach: each, note: daughters>1 ? 'مقررہ حصہ ⅔ (سب بیٹیوں میں مساوی)' : 'مقررہ حصہ ½'});
+
+      if (father) {
+        heirs.push({key:'father', label:'والد', count:1, fracEach:new Frac(1,6), note:'مقررہ حصہ ⅙'});
+        const awl = checkAwl(heirs, notes);
+        if (!awl) {
+          const leftover = ONE.sub(sumFrac(heirs));
+          if (leftover.toNumber() > 0) {
+            const idx = heirs.findIndex(h=>h.key==='father');
+            heirs[idx] = { key:'father', label:'والد', count:1, fracEach: heirs[idx].fracEach.add(leftover), note:'مقررہ ⅙ کے علاوہ بطور عصبہ بقیہ ترکہ بھی شامل' };
+          }
+        }
+      } else {
+        const awl = checkAwl(heirs, notes);
+        let leftover = awl ? ZERO : ONE.sub(sumFrac(heirs));
+        if (!awl && leftover.toNumber() > 0) {
+          if (effBrothers>0) {
+            const parts = effBrothers*2 + effSisters*1;
+            const bEach = leftover.mul(new Frac(2,parts));
+            const sEach = leftover.mul(new Frac(1,parts));
+            heirs.push({key:'brothers', label: effBrothers>1?'حقیقی بھائی (فی بھائی)':'حقیقی بھائی', count:effBrothers, fracEach:bEach, note:'عصبہ — بقیہ ترکہ'});
+            if (effSisters>0) heirs.push({key:'sisters', label: effSisters>1?'حقیقی بہنیں (فی بہن)':'حقیقی بہن', count:effSisters, fracEach:sEach, note:'عصبہ بالغیر — بھائیوں کے ساتھ'});
+          } else if (effSisters>0) {
+            const each2 = leftover.div(new Frac(effSisters,1));
+            heirs.push({key:'sisters', label: effSisters>1?'حقیقی بہنیں (فی بہن)':'حقیقی بہن', count:effSisters, fracEach:each2, note:'عصبہ مع الغیر — بیٹیوں کی موجودگی میں حقیقی بہنیں خود عصبہ بن کر بقیہ ترکہ لیتی ہیں (خاص حنفی اصول)'});
+          } else {
+            applyRadd(heirs, spouse, leftover, notes);
+          }
+        }
+      }
+    } else {
+      if (father) {
+        const awl = checkAwl(heirs, notes);
+        const leftover = awl ? ZERO : ONE.sub(sumFrac(heirs));
+        heirs.push({key:'father', label:'والد', count:1, fracEach: leftover, note:'عصبہ — کوئی اولاد نہ ہونے کی وجہ سے بقیہ سارا ترکہ والد کو ملے گا'});
+      } else {
+        const awl = checkAwl(heirs, notes);
+        let leftover = awl ? ZERO : ONE.sub(sumFrac(heirs));
+        if (!awl && leftover.toNumber() > 0) {
+          if (effBrothers>0) {
+            const parts = effBrothers*2 + effSisters*1;
+            const bEach = leftover.mul(new Frac(2,parts));
+            const sEach = leftover.mul(new Frac(1,parts));
+            heirs.push({key:'brothers', label: effBrothers>1?'حقیقی بھائی (فی بھائی)':'حقیقی بھائی', count:effBrothers, fracEach:bEach, note:'عصبہ — بقیہ ترکہ'});
+            if (effSisters>0) heirs.push({key:'sisters', label: effSisters>1?'حقیقی بہنیں (فی بہن)':'حقیقی بہن', count:effSisters, fracEach:sEach, note:'عصبہ بالغیر — بھائیوں کے ساتھ'});
+          } else if (effSisters>0) {
+            const collective = effSisters===1 ? new Frac(1,2) : new Frac(2,3);
+            const each2 = collective.div(new Frac(effSisters,1));
+            heirs.push({key:'sisters', label: effSisters>1?'حقیقی بہنیں (فی بہن)':'حقیقی بہن', count:effSisters, fracEach: each2, note:'مقررہ حصہ'});
+            const awl2 = checkAwl(heirs, notes);
+            if (!awl2) {
+              const leftover2 = ONE.sub(sumFrac(heirs));
+              if (leftover2.toNumber() > 0) applyRadd(heirs, spouse, leftover2, notes);
+            }
+          } else {
+            applyRadd(heirs, spouse, leftover, notes);
+          }
+        }
+      }
+    }
+
+    heirs = heirs.filter(h => h.count>0 && h.fracEach.toNumber() > 0);
+    return { heirs, excluded, notes };
+  }
+
+  /* ---------- UI wiring ---------- */
+  const $ = (id)=>document.getElementById(id);
+
+  document.querySelectorAll('.stepper button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const inp = $(btn.dataset.target);
+      const dir = parseInt(btn.dataset.dir,10);
+      const min = parseInt(inp.min||0,10);
+      const max = parseInt(inp.max||99,10);
+      let val = parseInt(inp.value||0,10) + dir;
+      if (val<min) val=min;
+      if (val>max) val=max;
+      inp.value = val;
+    });
+  });
+
+  document.querySelectorAll('input[name="spouse"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      $('wifeCountWrap').style.display = (r.value==='wife' && r.checked) ? 'flex' : 'none';
+    });
+  });
+
+  const COLORS = {
+    husband:'#7A2331', wife:'#7A2331', father:'#20362D', mother:'#A6791F',
+    sons:'#3E5449', daughters:'#C9A227', brothers:'#4B5F53', sisters:'#B58A2E'
+  };
+  function colorFor(key){ return COLORS[key] || '#8A7A5C'; }
+
+  function fmtMoney(n){
+    return 'Rs ' + Math.round(n).toLocaleString('en-US');
+  }
+
+  $('calcBtn').addEventListener('click', ()=>{
+    const estateVal = parseFloat($('estate').value);
+    const errBox = $('formError');
+    if (!estateVal || estateVal <= 0) {
+      errBox.textContent = 'براہِ کرم کل ترکہ کی درست مالیت درج کریں۔';
+      errBox.style.display='block';
+      return;
+    }
+    const spouseType = document.querySelector('input[name="spouse"]:checked').value;
+    const wifeCount = spouseType==='wife' ? Math.max(1, parseInt($('wifeCount').value||1,10)) : 0;
+    const father = document.querySelector('input[name="father"]:checked').value === 'yes';
+    const mother = document.querySelector('input[name="mother"]:checked').value === 'yes';
+    const sons = parseInt($('sons').value||0,10);
+    const daughters = parseInt($('daughters').value||0,10);
+    const brothers = parseInt($('brothers').value||0,10);
+    const sisters = parseInt($('sisters').value||0,10);
+
+    const noHeirs = spouseType==='none' && !father && !mother && sons===0 && daughters===0 && brothers===0 && sisters===0;
+    if (noHeirs) {
+      errBox.textContent = 'براہِ کرم کم از کم ایک وارث منتخب کریں۔';
+      errBox.style.display='block';
+      return;
+    }
+    errBox.style.display='none';
+
+    const { heirs, excluded, notes } = calculate({ spouseType, wifeCount, father, mother, sons, daughters, brothers, sisters });
+
+    // Estate display
+    $('estateAmtDisplay').textContent = fmtMoney(estateVal);
+
+    // Table
+    const body = $('resultBody');
+    body.innerHTML = '';
+    heirs.forEach(h=>{
+      const perAmt = h.fracEach.toNumber() * estateVal;
+      const totalAmt = perAmt * h.count;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="heir-label">${h.label}${h.note? `<div style="font-weight:400;font-size:12px;color:var(--ink-soft);margin-top:4px;">${h.note}</div>`:''}</td>
+        <td class="latin">${h.count}</td>
+        <td class="frac latin">${h.fracEach.toString()}</td>
+        <td class="amount">${fmtMoney(perAmt)}</td>
+        <td class="amount">${fmtMoney(totalAmt)}</td>`;
+      body.appendChild(tr);
+    });
+
+    // Ledger bar
+    const bar = $('ledgerBar');
+    const legend = $('ledgerLegend');
+    bar.innerHTML = '';
+    legend.innerHTML = '';
+    heirs.forEach(h=>{
+      const pct = h.fracEach.toNumber() * h.count * 100;
+      const seg = document.createElement('div');
+      seg.className = 'ledger-seg';
+      seg.style.background = colorFor(h.key);
+      seg.title = h.label + ' — ' + pct.toFixed(1) + '%';
+      seg.textContent = pct >= 8 ? pct.toFixed(0)+'%' : '';
+      bar.appendChild(seg);
+      requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ seg.style.width = pct + '%'; }); });
+
+      const li = document.createElement('span');
+      li.innerHTML = `<span class="dot" style="background:${colorFor(h.key)}"></span>${h.label}`;
+      legend.appendChild(li);
+    });
+
+    // Excluded
+    const excBox = $('excludedBox');
+    const excList = $('excludedList');
+    excList.innerHTML = '';
+    if (excluded.length){
+      excluded.forEach(e=>{
+        const li = document.createElement('li');
+        li.textContent = `${e.label} — ${e.reason}`;
+        excList.appendChild(li);
+      });
+      excBox.style.display = 'block';
+    } else {
+      excBox.style.display = 'none';
+    }
+
+    // Notes
+    const notesBox = $('notesBox');
+    const notesList = $('notesList');
+    notesList.innerHTML = '';
+    if (notes.length){
+      notes.forEach(n=>{
+        const li = document.createElement('li');
+        li.textContent = n;
+        notesList.appendChild(li);
+      });
+      notesBox.style.display = 'block';
+    } else {
+      notesBox.style.display = 'none';
+    }
+
+    $('results').style.display = 'block';
+    $('results').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+})();
+</script>
+</body>
+</html>
