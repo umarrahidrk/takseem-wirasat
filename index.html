@@ -362,6 +362,13 @@
           <p>کبھی مقررہ حصص کا مجموعہ پورے ترکہ سے بڑھ جاتا ہے — ایسی صورت میں اصولِ "عَول" کے تحت سب کے حصص تناسب سے کم کر دیے جاتے ہیں۔ اور کبھی مقررہ حصص کے بعد کچھ مال بچ جاتا ہے مگر کوئی عصبہ موجود نہ ہو — ایسی صورت میں اصولِ "رَدّ" کے تحت بچا ہوا مال (شوہر/بیوی کے سوا) دیگر مقررہ ورثاء میں دوبارہ تناسب سے تقسیم کر دیا جاتا ہے۔</p>
         </div>
       </div>
+      <div class="principle">
+        <span class="label">۵</span>
+        <div class="body">
+          <h3>وراثت کی تقسیم سے پہلے چار کام</h3>
+          <p>ورثاء میں تقسیم سے پہلے مرحوم کے کل ترکہ میں سے بالترتیب یہ امور نکالے جاتے ہیں: (۱) تجہیز و تکفین یعنی کفن دفن کے اخراجات، (۲) مرحوم کے ذمے واجب الادا قرضے، (۳) مرحوم کی جائز وصیت — بشرطیکہ وہ باقی ترکہ کے ایک تہائی (⅓) سے زیادہ نہ ہو اور کسی وارث کے حق میں نہ ہو۔ ان تینوں کی ادائیگی کے بعد جو مال بچے وہی اصل "ترکہ" ہے جسے مذکورہ بالا اصولوں کے مطابق ورثاء میں تقسیم کیا جائے گا۔ یہ کیلکولیٹر یہ تینوں کٹوتیاں خود بخود نکال کر ہی حصص کا حساب لگاتا ہے۔</p>
+        </div>
+      </div>
 
       <hr class="rule">
 
@@ -388,12 +395,29 @@
     <div class="card">
       <span class="section-title tag">دوسرا باب</span>
       <h2 class="section-title">اپنی وراثت کا حساب لگائیں</h2>
-      <p>سب سے پہلے کل ترکہ کی مالیت درج کریں، پھر بتائیں کہ کون کون سے ورثاء حیات ہیں — کیلکولیٹر خود بخود ہر وارث کا شرعی حصہ اور رقم بتا دے گا۔</p>
+      <p>سب سے پہلے مرحوم کے کل ترکہ کی مالیت درج کریں، پھر کفن دفن کے اخراجات، قرضے اور وصیت کی رقم بتائیں تاکہ اصل تقسیم کے قابل ترکہ معلوم ہو سکے، اس کے بعد بتائیں کہ کون کون سے ورثاء حیات ہیں — کیلکولیٹر خود بخود ہر وارث کا شرعی حصہ اور رقم بتا دے گا۔</p>
 
       <div class="form-grid">
         <div class="field full">
-          <label for="estate">کل ترکہ کی مالیت (روپے میں)</label>
+          <label for="estate">مرحوم کا کل ترکہ (روپے میں)</label>
           <input type="number" id="estate" class="latin" min="0" step="1" placeholder="مثال: 5000000">
+          <span class="hint">مرحوم کی کل جائیداد، نقدی اور دیگر اثاثوں کی مجموعی مالیت</span>
+        </div>
+
+        <div class="field">
+          <label for="funeralCost">کفن دفن کے اخراجات (روپے میں)</label>
+          <input type="number" id="funeralCost" class="latin" min="0" step="1" placeholder="مثال: 50000" value="0">
+        </div>
+
+        <div class="field">
+          <label for="debts">مرحوم کے ذمے قرض (روپے میں)</label>
+          <input type="number" id="debts" class="latin" min="0" step="1" placeholder="مثال: 0" value="0">
+        </div>
+
+        <div class="field full">
+          <label for="wasiyat">مرحوم کی وصیت کی رقم (روپے میں، اختیاری)</label>
+          <input type="number" id="wasiyat" class="latin" min="0" step="1" placeholder="مثال: 0" value="0">
+          <span class="hint">شرعاً وصیت زیادہ سے زیادہ کفن دفن اور قرض نکالنے کے بعد بچ جانے والے مال کے ایک تہائی (⅓) تک نافذ ہوتی ہے</span>
         </div>
 
         <div class="field full">
@@ -480,8 +504,15 @@
       <span class="section-title tag">تیسرا باب</span>
       <h2 class="section-title">تقسیمِ ترکہ کا نتیجہ</h2>
 
+      <table class="frac-table" id="breakdownTable" style="margin-bottom:26px;">
+        <tr><td>مرحوم کا کل ترکہ</td><td class="frac latin" id="bdGross">—</td></tr>
+        <tr><td>کفن دفن کے اخراجات (منہا)</td><td class="frac latin" id="bdFuneral">—</td></tr>
+        <tr><td>قرضوں کی ادائیگی (منہا)</td><td class="frac latin" id="bdDebts">—</td></tr>
+        <tr><td>نافذ شدہ وصیت (منہا)</td><td class="frac latin" id="bdWasiyat">—</td></tr>
+      </table>
+
       <div class="estate-total">
-        <span class="lbl">کل ترکہ</span>
+        <span class="lbl">ورثاء میں تقسیم کے قابل اصل ترکہ</span>
         <span class="amt latin" id="estateAmtDisplay">Rs 0</span>
       </div>
 
@@ -756,13 +787,44 @@
   }
 
   $('calcBtn').addEventListener('click', ()=>{
-    const estateVal = parseFloat($('estate').value);
+    const grossEstate = parseFloat($('estate').value);
     const errBox = $('formError');
-    if (!estateVal || estateVal <= 0) {
-      errBox.textContent = 'براہِ کرم کل ترکہ کی درست مالیت درج کریں۔';
+    if (!grossEstate || grossEstate <= 0) {
+      errBox.textContent = 'براہِ کرم مرحوم کے کل ترکہ کی درست مالیت درج کریں۔';
       errBox.style.display='block';
       return;
     }
+    const funeralCost = Math.max(0, parseFloat($('funeralCost').value) || 0);
+    const debts = Math.max(0, parseFloat($('debts').value) || 0);
+    let wasiyat = Math.max(0, parseFloat($('wasiyat').value) || 0);
+
+    if (funeralCost + debts > grossEstate) {
+      errBox.textContent = 'کفن دفن کے اخراجات اور قرضوں کا مجموعہ کل ترکہ سے زیادہ نہیں ہو سکتا۔';
+      errBox.style.display='block';
+      return;
+    }
+
+    const afterDebts = grossEstate - funeralCost - debts;
+    const maxWasiyat = afterDebts / 3;
+    let wasiyatNote = '';
+    if (wasiyat > maxWasiyat) {
+      wasiyatNote = `درج کردہ وصیت (${'Rs ' + Math.round(wasiyat).toLocaleString('en-US')}) شرعی حد یعنی کفن دفن اور قرض کے بعد بچنے والے مال کے ایک تہائی سے زیادہ تھی، اس لیے صرف جائز حد تک (${'Rs ' + Math.round(maxWasiyat).toLocaleString('en-US')}) نافذ کی گئی ہے — بقیہ رقم ورثاء میں تقسیم ہوگی (اِلّا یہ کہ تمام بالغ ورثاء زائد وصیت کی اجازت دے دیں)۔`;
+      wasiyat = maxWasiyat;
+    }
+
+    const estateVal = afterDebts - wasiyat;
+    if (estateVal <= 0) {
+      errBox.textContent = 'کفن دفن، قرض اور وصیت نکالنے کے بعد ورثاء میں تقسیم کے لیے کوئی مال باقی نہیں بچتا۔';
+      errBox.style.display='block';
+      return;
+    }
+    errBox.style.display='none';
+
+    $('bdGross').textContent = fmtMoney(grossEstate);
+    $('bdFuneral').textContent = '− ' + fmtMoney(funeralCost);
+    $('bdDebts').textContent = '− ' + fmtMoney(debts);
+    $('bdWasiyat').textContent = '− ' + fmtMoney(wasiyat);
+
     const spouseType = document.querySelector('input[name="spouse"]:checked').value;
     const wifeCount = spouseType==='wife' ? Math.max(1, parseInt($('wifeCount').value||1,10)) : 0;
     const father = document.querySelector('input[name="father"]:checked').value === 'yes';
@@ -781,6 +843,7 @@
     errBox.style.display='none';
 
     const { heirs, excluded, notes } = calculate({ spouseType, wifeCount, father, mother, sons, daughters, brothers, sisters });
+    if (wasiyatNote) notes.unshift(wasiyatNote);
 
     // Estate display
     $('estateAmtDisplay').textContent = fmtMoney(estateVal);
